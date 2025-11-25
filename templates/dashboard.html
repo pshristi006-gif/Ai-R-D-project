@@ -1,0 +1,8 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <h1>Dashboard</h1>
+  {% if user %}<p>Welcome, {{ user.name or user.email }} | <a href="/logout">Logout</a></p>{% endif %}
+  <p><a href="/admin-dashboard">Admin Dashboard</a> | <a href="/researcher-dashboard">Researcher Dashboard</a> | <a href="/datasets">Datasets</a></p>
+</body></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Datasets</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <h1>Datasets</h1>
+  <p><a href="/">Home</a> | <a href="/datasets/upload">Upload</a> | <a href="/dashboard">Dashboard</a></p>
+  <ul>
+  {% for d in datasets %}
+    <li>{{ d.name }} - {{ d.description or '' }} - <a href="{{ d.file_url }}" target="_blank">Open</a></li>
+  {% endfor %}
+  </ul>
+</body></html>

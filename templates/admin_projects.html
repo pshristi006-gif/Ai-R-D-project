@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Admin - Projects</title></head>
+<body>
+  <h1>Admin — Projects</h1>
+  <p><a href="{{ url_for('admin_dashboard') }}">Back</a></p>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash {{cat}}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+
+  <h2>Create project</h2>
+  <form method="post" action="{{ url_for('admin_projects') }}">
+    <label>Title: <input name="title" required></label><br>
+    <label>Description:<br><textarea name="description"></textarea></label><br>
+    <label>Owner: <select name="owner_id">
+      <option value="">(none)</option>
+      {% for u in users %}<option value="{{u.id}}">{{u.email}}</option>{% endfor %}
+    </select></label><br>
+    <button type="submit">Create</button>
+  </form>
+
+  <h2>Existing projects</h2>
+  <ul>
+    {% for p in projects %}
+      <li>
+        <strong>{{ p.title }}</strong> — {{ p.description or '' }}
+        <form style="display:inline" method="post" action="{{ url_for('admin_projects_delete', pid=p.id) }}" onsubmit="return confirm('Delete project?')">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    {% else %}
+      <li>No projects</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
