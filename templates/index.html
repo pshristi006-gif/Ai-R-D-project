@@ -1,8 +1,12 @@
-<!doctype html>
-<html><head><meta charset="utf-8"><title>Index</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+</head>
 <body>
-  <h1>Index</h1>
-  <p><a href="/dashboard">Dashboard</a> | <a href="/login">Login</a> | <a href="/signup">Signup</a> | <a href="/datasets">Datasets</a></p>
-  <p>Server is up — use the links above.</p>
-</body></html>
+    <h1>Welcome</h1>
+    <a href="{{ url_for('auth.signup') }}">Sign Up</a> |
+    <a href="{{ url_for('auth.login') }}">Login</a>
+
+</body>
+</html>

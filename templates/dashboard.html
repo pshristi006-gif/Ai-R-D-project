@@ -5,4 +5,10 @@
   <h1>Dashboard</h1>
   {% if user %}<p>Welcome, {{ user.name or user.email }} | <a href="/logout">Logout</a></p>{% endif %}
   <p><a href="/admin-dashboard">Admin Dashboard</a> | <a href="/researcher-dashboard">Researcher Dashboard</a> | <a href="/datasets">Datasets</a></p>
+  <h2>Admin Dashboard</h2>
+<p>Manage users, resources, and projects here.</p>
+<a href="{{ url_for('logout') }}">Logout</a>
+<h2>Researcher Dashboard</h2>
+<p>Manage datasets, train models, and collaborate here.</p>
+<a href="{{ url_for('logout') }}">Logout</a>
 </body></html>

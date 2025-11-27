@@ -1,13 +1,33 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Researcher Dashboard</title>
-</head>
-<body>
-    <h1>Researcher Dashboard</h1>
-    <p>Manage Datasets, Experiments and Models</p>
-    <a href="/">Back to Home</a>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{# templates/researcher.html #}
+<div class="researcher-card">
+  <h2>Researcher: {{ user.name or user.username }}</h2>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <p><strong>Role:</strong> {{ user.role }}</p>
+  <hr />
 
-</body>
-</html>
+  <h3>Quick create experiment</h3>
+  <form action="{{ url_for('experiments_list_create') }}" method="post" class="experiment-form">
+    <div>
+      <label for="exp-name">Name</label>
+      <input id="exp-name" name="name" placeholder="Experiment name" required>
+    </div>
+    <div>
+      <label for="exp-params">Params (JSON or text)</label>
+      <textarea id="exp-params" name="params" rows="3"></textarea>
+    </div>
+    <div>
+      <label for="exp-metrics">Metrics (optional)</label>
+      <textarea id="exp-metrics" name="metrics" rows="2"></textarea>
+    </div>
+    <div>
+      <label for="exp-project">Project (optional)</label>
+      <select id="exp-project" name="project_id">
+        <option value="">-- none --</option>
+        {% for p in projects %}
+          <option value="{{ p.id }}">{{ p.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">Log Experiment</button>
+  </form>
+</div>
